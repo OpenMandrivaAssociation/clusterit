@@ -3,7 +3,7 @@
 Summary:	Collection of clustering tools
 Name:		clusterit
 Version:	2.5
-Release:	7
+Release:	8
 License:	BSD
 Group:		Networking/Remote access
 URL:		https://clusterit.sourceforge.net/
