@@ -38,6 +38,8 @@ dvt : clustersed quickly dissect cluster files.
 %patch 0 -p1
 
 %build
+# AC_PROG_CC selects -std=gnu23, which rejects this K&R source.
+export CFLAGS="%{optflags} -std=gnu17"
 %configure2_5x
 %make
 
