@@ -8,6 +8,7 @@ License:	BSD
 Group:		Networking/Remote access
 URL:		https://clusterit.sourceforge.net/
 Source:		%{name}-%{version}.tar.gz
+Patch0:		clusterit-2.5-accept-socklen.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool-base
@@ -34,6 +35,7 @@ dvt : clustersed quickly dissect cluster files.
 
 %prep
 %setup -q
+%patch 0 -p1
 
 %build
 %configure2_5x
