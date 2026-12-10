@@ -36,6 +36,13 @@ dvt : clustersed quickly dissect cluster files.
 %prep
 %setup -q
 %patch 0 -p1
+# aarch64 ncurses-devel points libcurses.so at libncurses.so.6 and does
+# not install that library, so the curses probe fails and dtop is linked
+# without a curses library. The wide library is the one devel requires.
+sed -i \
+	-e 's/AC_CHECK_LIB(\[curses\], \[initscr\]/AC_CHECK_LIB([ncursesw], [initscr]/' \
+	-e 's/-lcurses/-lncursesw/' \
+	configure.ac
 
 %build
 # AC_PROG_CC selects -std=gnu23, which rejects this K&R source.
