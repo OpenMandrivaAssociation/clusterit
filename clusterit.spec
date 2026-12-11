@@ -17,7 +17,6 @@ BuildRequires:	make
 BuildRequires:  pkgconfig(x11)
 BuildRequires:	ncurses-devel
 Requires:	openssh-clients
-Requires:	rsh-client
 Requires:	gawk
 
 %description
